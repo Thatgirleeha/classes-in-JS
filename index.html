@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Classes in JS</title>
+    </head>
+    <body>
+        <h2>Javascript class example</h2>
+        <p>Using a class with methods.</p>
+        <p id="student1"></p>
+        <p id="student2"></p>
+        <script>
+            //create a class
+            class Student{
+                //create a contructor
+                constructor(name,year){
+                    this.name=name;//shows that these variables belong to a class
+                    this.year=year;
+                }
+                //method-calculate the age based on their year of birth
+                getAge(){
+                    //get the current date
+                    var currentyear=new Date().getFullYear();
+                    return currentyear-this.year;
+                }
+                //method-display info
+                getDetails() {
+                    return "My name is " + this.name +
+                    ".I was born in " + this.year +
+                    ".My age is " + this.getAge();
+                }
+            }
+            //object-execute the class methods
+            const student1=new Student("Nikki",2011);
+            const student2=new Student("Malachi",1998);
+            //display results
+            document.getElementById("student1").innerHTML = student1.getDetails();
+             document.getElementById("student2").innerHTML = student2.getDetails();
+        </script>
+    </body>
+</html>
